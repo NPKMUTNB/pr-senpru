@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER Diagram - Software Engineering Program</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 15px;
+        }
+        .diagram-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+            overflow: auto;
+        }
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9f7fe;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ER Diagram - Software Engineering Program</h1>
+        <div class="diagram-container">
+            <div class="mermaid">
+erDiagram
+    PROGRAMS ||--o{ ACTIVITIES : has
+    PROGRAMS ||--o{ FACULTY_MEMBERS : has
+    PROGRAMS ||--o{ CAREER_OPPORTUNITIES : has
+    PROGRAMS ||--o{ LABORATORIES : has
+    PROGRAMS ||--o{ STUDENT_WORKS : has
+    PROGRAMS ||--o{ ALUMNI : has
+    PROGRAMS ||--o{ VIDEOS : has
+    
+    FACULTY_MEMBERS ||--o{ FACULTY_RESEARCH : has
+    
+    PROGRAMS ||--o{ MEDIA : "polymorphic"
+    ACTIVITIES ||--o{ MEDIA : "polymorphic"
+    FACULTY_MEMBERS ||--o{ MEDIA : "polymorphic"
+    ALUMNI ||--o{ MEDIA : "polymorphic"
+    STUDENT_WORKS ||--o{ MEDIA : "polymorphic"
+
+    PROGRAMS {
+        int program_id PK
+        string program_name_th
+        string program_name_en
+        string degree_th
+        string degree_en
+        smallint credits_required
+        text language_th
+        decimal tuition_fee
+        year curriculum_year
+        timestamps timestamps
+    }
+    
+    ACTIVITIES {
+        int activity_id PK
+        int program_id FK
+        string title_th
+        text description_th
+        date activity_date
+        timestamps timestamps
+    }
+    
+    FACULTY_MEMBERS {
+        int faculty_id PK
+        int program_id FK
+        string name_th
+        string name_en
+        string position_th
+        string position_en
+        string email
+        string phone
+        text biography_th
+        text biography_en
+        timestamps timestamps
+    }
+    
+    FACULTY_RESEARCH {
+        int research_id PK
+        int faculty_id FK
+        string title_th
+        string title_en
+        text description_th
+        text description_en
+        date publication_date
+        timestamps timestamps
+    }
+    
+    CAREER_OPPORTUNITIES {
+        int opportunity_id PK
+        int program_id FK
+        string title_th
+        string title_en
+        text description_th
+        text description_en
+        timestamps timestamps
+    }
+    
+    LABORATORIES {
+        int lab_id PK
+        int program_id FK
+        string name_th
+        string name_en
+        text description_th
+        text description_en
+        timestamps timestamps
+    }
+    
+    STUDENT_WORKS {
+        int work_id PK
+        int program_id FK
+        string title_th
+        string title_en
+        text description_th
+        text description_en
+        timestamps timestamps
+    }
+    
+    ALUMNI {
+        int alumnus_id PK
+        int program_id FK
+        string name_th
+        string name_en
+        string position_th
+        string position_en
+        string company_th
+        string company_en
+        text biography_th
+        text biography_en
+        timestamps timestamps
+    }
+    
+    VIDEOS {
+        int video_id PK
+        int program_id FK
+        string title_th
+        string title_en
+        string url
+        text description_th
+        text description_en
+        timestamps timestamps
+    }
+    
+    MEDIA {
+        int media_id PK
+        int mediaable_id
+        string mediaable_type
+        string file_path
+        string file_type
+        boolean is_cover
+        timestamps timestamps
+    }
+            </div>
+        </div>
+        <div class="info">
+            <h3>Diagram Information</h3>
+            <p>This ER diagram shows the database structure for a Software Engineering Program information system with 10 main tables.</p>
+            <p><strong>Relationship Types:</strong></p>
+            <ul>
+                <li><strong>||--o{</strong> represents a one-to-many relationship</li>
+                <li><strong>Polymorphic relationships</strong> are used for the MEDIA table which can be associated with multiple other tables</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
