@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Class Diagram - Course Education Public Relations System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .diagram-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1 class="display-4">Visual Class Diagram</h1>
+            <p class="lead">Course Education Public Relations System</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="mb-0"><i class="bi bi-diagram-3 me-2"></i>Mermaid.js Class Diagram</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>This diagram shows the relationships between all models in the system.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="diagram-container">
+                    <div class="mermaid">
+classDiagram
+    class Program {
+        +program_id: int
+        +program_name_th: string
+        +program_name_en: string
+        +degree_th: string
+        +degree_en: string
+        +credits_required: smallint
+        +language_th: text
+        +tuition_fee: decimal
+        +curriculum_year: year
+    }
+    
+    class Activity {
+        +activity_id: int
+        +program_id: int
+        +title_th: string
+        +description_th: text
+        +activity_date: date
+    }
+    
+    class FacultyMember {
+        +faculty_id: int
+        +program_id: int
+        +name_th: string
+        +name_en: string
+        +position_th: string
+        +position_en: string
+        +email: string
+        +phone: string
+        +biography_th: text
+        +biography_en: text
+    }
+    
+    class CareerOpportunity {
+        +career_id: int
+        +program_id: int
+        +title_th: string
+        +title_en: string
+        +description_th: text
+        +description_en: text
+    }
+    
+    class Laboratory {
+        +lab_id: int
+        +program_id: int
+        +name_th: string
+        +name_en: string
+        +description_th: text
+        +description_en: text
+        +equipment_th: text
+        +equipment_en: text
+    }
+    
+    class StudentWork {
+        +work_id: int
+        +program_id: int
+        +title_th: string
+        +title_en: string
+        +description_th: text
+        +description_en: text
+        +year: year
+    }
+    
+    class Alumnus {
+        +alumni_id: int
+        +program_id: int
+        +name_th: string
+        +name_en: string
+        +graduation_year: year
+        +current_position_th: string
+        +current_position_en: string
+        +company_th: string
+        +company_en: string
+        +biography_th: text
+        +biography_en: text
+    }
+    
+    class Video {
+        +video_id: int
+        +program_id: int
+        +title_th: string
+        +title_en: string
+        +description_th: text
+        +description_en: text
+        +video_url: string
+        +thumbnail_path: string
+    }
+    
+    class FacultyResearch {
+        +research_id: int
+        +faculty_id: int
+        +title_th: string
+        +title_en: string
+        +description_th: text
+        +description_en: text
+        +publication_date: date
+    }
+    
+    class Media {
+        +media_id: int
+        +mediaable_id: int
+        +mediaable_type: string
+        +file_path: string
+        +file_type: string
+        +is_cover: boolean
+    }
+    
+    Program "1" -- "0..*" Activity : has
+    Program "1" -- "0..*" FacultyMember : has
+    Program "1" -- "0..*" CareerOpportunity : has
+    Program "1" -- "0..*" Laboratory : has
+    Program "1" -- "0..*" StudentWork : has
+    Program "1" -- "0..*" Alumnus : has
+    Program "1" -- "0..*" Video : has
+    Program "1" -- "0..*" Media : has
+    
+    FacultyMember "1" -- "0..*" FacultyResearch : has
+    FacultyMember "1" -- "0..*" Media : has
+    
+    Activity "1" -- "0..*" Media : has
+    Alumnus "1" -- "0..*" Media : has
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="mb-0"><i class="bi bi-info-circle me-2"></i>Instructions</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>To view this diagram, you need an internet connection as it uses Mermaid.js from a CDN.</p>
+                        <p>If the diagram doesn't render, you can copy the Mermaid code and paste it into the <a href="https://mermaid.live/" target="_blank">Mermaid Live Editor</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="text-center">
+                <p>&copy; 2025 Course Education Public Relations System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
